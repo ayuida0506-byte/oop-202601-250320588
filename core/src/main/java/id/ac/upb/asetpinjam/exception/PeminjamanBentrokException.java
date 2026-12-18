@@ -4,6 +4,10 @@ package id.ac.upb.asetpinjam.exception;
 public class PeminjamanBentrokException extends AsetPinjamException {
 
     public PeminjamanBentrokException() {
-        super("TODO minggu 9: isi pesan yang jelas");
+        super("Pengajuan peminjaman bentrok dengan jadwal aset");
+    }
+
+    public PeminjamanBentrokException(String kodeAset) {
+        super("Pengajuan peminjaman bentrok dengan jadwal aset " + kodeAset);
     }
 }

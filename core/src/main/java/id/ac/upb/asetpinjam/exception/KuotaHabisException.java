@@ -4,6 +4,10 @@ package id.ac.upb.asetpinjam.exception;
 public class KuotaHabisException extends AsetPinjamException {
 
     public KuotaHabisException() {
-        super("TODO minggu 9: isi pesan yang jelas");
+        super("Kuota laptop peminjam sudah habis");
+    }
+
+    public KuotaHabisException(String idPeminjam, int kuota) {
+        super("Kuota laptop peminjam " + idPeminjam + " sudah habis; kuota " + kuota);
     }
 }
