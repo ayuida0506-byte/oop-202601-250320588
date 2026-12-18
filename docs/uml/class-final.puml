@@ -1,0 +1,38 @@
+@startuml
+package "controller" {
+  class AsetController
+  class LaporanController
+  class PeminjamanController
+}
+package "service" {
+  class AsetService
+  class PeminjamanService
+}
+package "repository" {
+  interface AsetRepository
+  class InMemoryAsetRepository
+  class JdbcAsetRepository
+  class InMemoryPeminjamanRepository
+  class JdbcPeminjamanRepository
+}
+package "core" {
+  interface AsetDAO
+  interface PeminjamanDAO
+  class JdbcAsetDAO
+  class JdbcPeminjamanDAO
+  abstract class Aset
+}
+AsetController --> AsetService
+LaporanController --> AsetRepository
+PeminjamanController --> PeminjamanService
+AsetService --> AsetRepository
+PeminjamanService --> AsetRepository
+PeminjamanService --> PeminjamanDAO
+AsetRepository <|.. InMemoryAsetRepository
+AsetRepository <|.. JdbcAsetRepository
+PeminjamanDAO <|.. InMemoryPeminjamanRepository
+PeminjamanDAO <|.. JdbcPeminjamanRepository
+JdbcAsetRepository --> JdbcAsetDAO
+JdbcPeminjamanRepository --> JdbcPeminjamanDAO
+JdbcAsetDAO --> Aset
+@enduml

@@ -1,0 +1,23 @@
+@startuml
+actor Peminjam
+participant PeminjamanController
+participant PeminjamanService
+participant AsetRepository
+participant JadwalPeminjaman
+participant PeminjamanDAO
+
+Peminjam -> PeminjamanController : POST /api/peminjaman
+PeminjamanController -> PeminjamanService : ajukan(request)
+PeminjamanService -> AsetRepository : cariByKode(asetKode)
+alt aset tidak ditemukan
+  PeminjamanService --> PeminjamanController : AsetTidakDitemukanException
+else aset ditemukan
+  PeminjamanService -> JadwalPeminjaman : ajukan(peminjaman)
+  alt bentrok atau kuota habis
+    JadwalPeminjaman --> PeminjamanService : exception domain
+  else diterima
+    PeminjamanService -> PeminjamanDAO : simpan(peminjaman)
+    PeminjamanService --> PeminjamanController : PeminjamanResponse
+  end
+end
+@enduml

@@ -66,6 +66,34 @@ Folder `core/src/test/java/id/ac/upb/asetpinjam/mahasiswa/` adalah **milik Anda*
 
 Rincian per minggu ada di RPS dan matriks penilaian.
 
+## Menjalankan aplikasi
+
+1. Isi `core/src/main/resources/mahasiswa.properties` dengan NIM dan nama Anda.
+2. Untuk API tanpa database:
+   ```bash
+   mvn -pl api spring-boot:run
+   ```
+3. Untuk PostgreSQL dan API melalui Docker:
+   ```bash
+   cp .env.example .env
+   # isi DB_PASSWORD pada .env
+   mvn -DskipTests package
+   docker compose up --build
+   ```
+4. Buka Swagger UI di `http://localhost:8080/swagger-ui.html` dan OpenAPI di
+   `http://localhost:8080/v3/api-docs`.
+5. Jalankan tes melalui `bash scripts/uji.sh` atau
+   `.\scripts\uji.ps1 -Minggu 15`.
+
+## Endpoint utama
+
+- `POST /api/aset`, `GET /api/aset`, `GET /api/aset/{kode}`, `DELETE /api/aset/{kode}`
+- `GET /api/laporan/aset-per-jenis`
+- `POST /api/peminjaman`
+- `POST /api/peminjaman/{id}/setujui`
+- `POST /api/peminjaman/{id}/pinjam`
+- `POST /api/peminjaman/{id}/kembalikan`
+
 ## Referensi
 
 Liang, *Introduction to Java Programming and Data Structures*; Horstmann, *Core Java Vol. I*; Schildt, *Java: The Complete Reference*;

@@ -12,3 +12,17 @@ services:
     volumes:
       - ./sql/schema.sql:/docker-entrypoint-initdb.d/01-schema.sql:ro
       - ./sql/seed.sql:/docker-entrypoint-initdb.d/02-seed.sql:ro
+
+  api:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    environment:
+      SPRING_PROFILES_ACTIVE: jdbc
+      DB_URL: jdbc:postgresql://db:5432/asetpinjam
+      DB_USER: ${DB_USER:-asetpinjam}
+      DB_PASSWORD: ${DB_PASSWORD:?isi DB_PASSWORD di file .env}
+    ports:
+      - "8080:8080"
+    depends_on:
+      - db
