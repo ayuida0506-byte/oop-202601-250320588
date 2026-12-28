@@ -4,7 +4,6 @@ import id.ac.upb.asetpinjam.api.aset.AsetRepository;
 import id.ac.upb.asetpinjam.api.aset.AsetTidakDitemukanException;
 import id.ac.upb.asetpinjam.config.Varian;
 import id.ac.upb.asetpinjam.dao.PeminjamanDAO;
-import id.ac.upb.asetpinjam.exception.PeminjamanBentrokException;
 import id.ac.upb.asetpinjam.jadwal.JadwalPeminjaman;
 import id.ac.upb.asetpinjam.model.Peminjam;
 import id.ac.upb.asetpinjam.model.Peminjaman;
