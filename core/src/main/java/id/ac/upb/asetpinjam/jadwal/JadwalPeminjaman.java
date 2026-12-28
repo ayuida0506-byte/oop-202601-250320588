@@ -23,6 +23,10 @@ public class JadwalPeminjaman {
     private final int kuotaLaptop;
 
     public JadwalPeminjaman(int kuotaLaptop) {
+        
+
+
+        
         this.kuotaLaptop = kuotaLaptop;
     }
 
@@ -71,13 +75,13 @@ public class JadwalPeminjaman {
         return hasil;
     }
 
-    /** TODO minggu 7: hapus peminjaman berdasarkan id. True jika ada yang terhapus. */
+    /** Menghapus peminjaman berdasarkan id; true jika ada yang terhapus. */
     public boolean hapus(String id) {
         return daftar.removeIf(peminjaman -> peminjaman.getId().equals(id));
     }
 
     /**
-     * TODO minggu 9: periksa lalu tambahkan.
+     * Memeriksa bentrok dan kuota sebelum menambahkan pengajuan ke jadwal.
      * Bentrok: PeminjamanBentrokException. Peminjam sudah memegang {@link #kuotaLaptop()} laptop yang
      * aktif (status DISETUJUI atau DIPINJAM) dan mengajukan laptop lagi: KuotaHabisException.
      */
